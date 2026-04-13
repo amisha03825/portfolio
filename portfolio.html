@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amisha Dayal — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg2: #f5f5f3;
+      --text: #1a1a1a;
+      --text2: #6b6b6b;
+      --text3: #aaaaaa;
+      --border: rgba(0,0,0,0.1);
+      --border2: rgba(0,0,0,0.2);
+      --blue-bg: #E6F1FB;
+      --blue-text: #0C447C;
+      --blue-border: #85B7EB;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1c1c;
+        --bg2: #272727;
+        --text: #f0f0f0;
+        --text2: #aaaaaa;
+        --text3: #666666;
+        --border: rgba(255,255,255,0.1);
+        --border2: rgba(255,255,255,0.2);
+        --blue-bg: #0C447C;
+        --blue-text: #B5D4F4;
+        --blue-border: #378ADD;
+      }
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .port {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 2rem;
+      padding: 3rem 0 2.5rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .name-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text2);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 600;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--text2);
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: var(--text2);
+      line-height: 1.7;
+      max-width: 360px;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 100px;
+      border: 0.5px solid var(--border2);
+      color: var(--text2);
+      text-decoration: none;
+      background: var(--bg2);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .pill:hover { color: var(--text); border-color: var(--border2); }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .stat-row {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      justify-content: flex-end;
+    }
+
+    .stat-card {
+      background: var(--bg2);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      min-width: 120px;
+      text-align: center;
+    }
+
+    .stat-card .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 600;
+      display: block;
+    }
+
+    .stat-card .lbl {
+      font-size: 11px;
+      color: var(--text2);
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* Sections */
+    .section { padding: 2rem 0; border-bottom: 0.5px solid var(--border); }
+
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .sec-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text2);
+      white-space: nowrap;
+    }
+
+    .sec-line { flex: 1; height: 0.5px; background: var(--border); }
+
+    /* Skills */
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .skill-chip {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 16px;
+      border-radius: var(--radius-md);
+      border: 0.5px solid var(--border);
+      background: var(--bg);
+    }
+
+    .skill-chip.tech {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border-color: var(--blue-border);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .proj-card {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+    }
+
+    .proj-icon {
+      width: 36px; height: 36px;
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .proj-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+
+    .proj-card p { font-size: 12px; color: var(--text2); line-height: 1.6; }
+
+    .proj-tag {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 100px;
+      background: var(--bg2);
+      color: var(--text2);
+    }
+
+    /* Education */
+    .edu-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .edu-item { display: flex; gap: 16px; align-items: flex-start; }
+
+    .edu-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--text2);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .edu-item h4 { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+
+    .edu-item p { font-size: 12px; color: var(--text2); }
+
+    .edu-year {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--text3);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    /* Certifications */
+    .certs-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .cert-chip {
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 0.5px solid var(--border);
+      color: var(--text2);
+    }
+
+    /* Interests */
+    .inter-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .inter-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text2); }
+
+    .inter-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text3); }
+
+    /* Footer */
+    .footer {
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer p { font-size: 12px; color: var(--text3); }
+
+    .footer a { color: #185FA5; font-size: 12px; text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 38px; }
+      .hero-right { align-items: flex-start; }
+      .stat-row { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<div class="port">
+
+  <section class="hero">
+    <div class="hero-left">
+      <p class="name-tag">Portfolio</p>
+      <h1>Amisha<br><em>Dayal</em></h1>
+      <p class="tagline">MCA student at Chandigarh University passionate about software development, data analytics, and emerging technologies.</p>
+      <div class="contact-pills">
+        <a class="pill" href="mailto:amishadayal382@gmail.com">amishadayal382@gmail.com</a>
+        <a class="pill" href="tel:+918708993869">+91 87089 93869</a>
+        <a class="pill" href="https://www.linkedin.com/in/amisha-dayal-b62aa9348/" target="_blank">LinkedIn</a>
+        <span class="pill">Ambala Cantt, Haryana</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-row">
+        <div class="stat-card">
+          <span class="num">3</span>
+          <span class="lbl">Projects</span>
+        </div>
+        <div class="stat-card">
+          <span class="num">5</span>
+          <span class="lbl">Certifications</span>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-card">
+          <span class="num">82.5%</span>
+          <span class="lbl">B.Com Score</span>
+        </div>
+        <div class="stat-card">
+          <span class="num">4</span>
+          <span class="lbl">Languages</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-header">
+      <span class="sec-label">Technical Skills</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="skills-grid">
+      <span class="skill-chip tech">C</span>
+      <span class="skill-chip tech">C++</span>
+      <span class="skill-chip tech">Java</span>
+      <span class="skill-chip tech">Python</span>
+      <span class="skill-chip tech">SQL</span>
+      <span class="skill-chip tech">Tkinter</span>
+      <span class="skill-chip tech">Excel (Advanced)</span>
+      <span class="skill-chip">Problem Solving</span>
+      <span class="skill-chip">Time Management</span>
+      <span class="skill-chip">Critical Thinking</span>
+      <span class="skill-chip">Fast Learner</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-header">
+      <span class="sec-label">Projects</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="projects-grid">
+      <div class="proj-card">
+        <div class="proj-icon" style="background:#E6F1FB;">🚗</div>
+        <h3>Road Accident Analysis</h3>
+        <p>Analyzed road accident data to identify trends, accident-prone areas, and peak times using pivot tables and a custom dashboard.</p>
+        <span class="proj-tag">Data Analytics</span>
+      </div>
+      <div class="proj-card">
+        <div class="proj-icon" style="background:#EAF3DE;">📊</div>
+        <h3>Vrinda Store Sales Dashboard</h3>
+        <p>Built a 2022 sales dashboard analyzing monthly performance, customer behavior by age/gender, and top-selling categories for business insights.</p>
+        <span class="proj-tag">Data Analytics · Excel</span>
+      </div>
+      <div class="proj-card">
+        <div class="proj-icon" style="background:#EEEDFE;">🖥️</div>
+        <h3>Registration Form App</h3>
+        <p>Developed a GUI-based registration system using Python Tkinter for the frontend and SQL for secure backend data storage.</p>
+        <span class="proj-tag">Python · SQL · Tkinter</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-header">
+      <span class="sec-label">Education</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="edu-list">
+      <div class="edu-item">
+        <div class="edu-dot" style="background:#185FA5;"></div>
+        <div style="flex:1;">
+          <h4>Masters in Computer Applications (MCA)</h4>
+          <p>Chandigarh University, Gharuan — Currently Pursuing</p>
+        </div>
+        <span class="edu-year">2024–2026</span>
+      </div>
+      <div class="edu-item">
+        <div class="edu-dot"></div>
+        <div style="flex:1;">
+          <h4>Bachelors in Commerce (B.Com)</h4>
+          <p>Kurukshetra University — 82.5%</p>
+        </div>
+        <span class="edu-year">2020–2023</span>
+      </div>
+      <div class="edu-item">
+        <div class="edu-dot"></div>
+        <div style="flex:1;">
+          <h4>Intermediate (Class XII)</h4>
+          <p>Sewa Samiti Girls Senior Secondary School, Haryana — 83%</p>
+        </div>
+        <span class="edu-year">2019–2020</span>
+      </div>
+      <div class="edu-item">
+        <div class="edu-dot"></div>
+        <div style="flex:1;">
+          <h4>Matriculation (Class X)</h4>
+          <p>Sewa Samiti Girls Senior Secondary School, Haryana — 74.4%</p>
+        </div>
+        <span class="edu-year">2017–2018</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-header">
+      <span class="sec-label">Certifications</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="certs-grid">
+      <span class="cert-chip">Advanced Excel</span>
+      <span class="cert-chip">C Programming Language</span>
+      <span class="cert-chip">Structured Query Language</span>
+      <span class="cert-chip">Computer Operator</span>
+      <span class="cert-chip">Data Entry</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-header">
+      <span class="sec-label">Interests &amp; Languages</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="inter-grid" style="margin-bottom:1rem;">
+      <div class="inter-item"><div class="inter-dot"></div>Journaling</div>
+      <div class="inter-item"><div class="inter-dot"></div>Blogging</div>
+      <div class="inter-item"><div class="inter-dot"></div>Painting</div>
+      <div class="inter-item"><div class="inter-dot"></div>Travelling</div>
+      <div class="inter-item"><div class="inter-dot"></div>Reading</div>
+    </div>
+    <div class="inter-grid">
+      <div class="inter-item"><div class="inter-dot" style="background:#185FA5;"></div>English</div>
+      <div class="inter-item"><div class="inter-dot" style="background:#185FA5;"></div>Hindi</div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <p>&copy; 2026 Amisha Dayal &middot; Ambala Cantt, Haryana</p>
+    <a href="https://www.linkedin.com/in/amisha-dayal-b62aa9348/" target="_blank">linkedin.com/in/amisha-dayal &rarr;</a>
+  </div>
+
+</div>
+</body>
+</html>
